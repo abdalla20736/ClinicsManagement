@@ -1,6 +1,62 @@
 @ClinicsManagement_HostAddress = http://localhost:5115
 
-GET {{ClinicsManagement_HostAddress}}/weatherforecast/
+
+### 1. Get All Doctors
+GET {{ClinicsManagement_HostAddress}}/doctors
 Accept: application/json
 
 ###
+
+### 1. Get All Doctors
+GET {{ClinicsManagement_HostAddress}}/doctors
+Accept: application/json
+
+###
+
+### 2. Get Doctor By ID
+GET {{ClinicsManagement_HostAddress}}/doctors/1
+Accept: application/json
+
+###
+
+### 3. Create Doctor
+POST {{ClinicsManagement_HostAddress}}/doctors
+Content-Type: application/json
+Accept: application/json
+
+{
+    "fullName": "Ahmed Mohamed",
+    "email": "ahmed@example.com",
+    "phone": "01012345678",
+    "title": "Professor",
+    "yearsOfExperience": 10,
+    "clinicId": {{clinicId}}
+}
+
+###
+
+### 4. Update Doctor
+PUT {{baseUrl}}/doctors/{{doctorId}}
+Content-Type: application/json
+Accept: application/json
+
+{
+    "fullName": "Ahmed Mohamed Updated",
+    "email": "ahmed.updated@example.com",
+    "phone": "01098765432",
+    "title": "Consultant",
+    "yearsOfExperience": 12,
+    "clinicId": {{clinicId}}
+}
+
+###
+
+### 5. Delete Doctor
+DELETE {{baseUrl}}/doctors/{{doctorId}}
+Accept: application/json
+
+###
+
+### 6. Verify Deleted Doctor
+GET {{baseUrl}}/doctors/{{doctorId}}
+Accept: application/json
