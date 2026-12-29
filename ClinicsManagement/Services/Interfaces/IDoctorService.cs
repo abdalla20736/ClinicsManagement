@@ -1,4 +1,5 @@
 ﻿using ClinicsManagement.DTOs.Clinics;
+using ClinicsManagement.DTOs.Doctors;
 
 namespace ClinicsManagement.Services.Interfaces;
 

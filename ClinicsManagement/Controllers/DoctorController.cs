@@ -1,4 +1,4 @@
-﻿using ClinicsManagement.DTOs.Clinics;
+﻿using ClinicsManagement.DTOs.Doctors;
 using ClinicsManagement.Services.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -7,6 +7,7 @@ namespace ClinicsManagement.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
+[ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
 public class DoctorController : ControllerBase
 {
     private readonly IDoctorService _doctorService;
@@ -15,7 +16,7 @@ public class DoctorController : ControllerBase
         _doctorService = doctorService;
     }
     // GET: ClinicController
-    [HttpGet] // GET: baseUrl/api/Clinic
+    [HttpGet] // GET: baseUrl/api/GetAll
     [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<DoctorDto>>> GetAll(CancellationToken ct)
     {
@@ -23,11 +24,11 @@ public class DoctorController : ControllerBase
         return Ok(doctors);
     }
 
-    // GET: ClinicController/Details/5
+    // GET: ClinicController/GetById/5
     [HttpGet("{id:int}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<ClinicDto>> GetById(int id, CancellationToken ct)
+    public async Task<ActionResult<DoctorDto>> GetById(int id, CancellationToken ct)
     {
         var doctor = await _doctorService.GetByIdAsync(id, ct);
         if (doctor == null)

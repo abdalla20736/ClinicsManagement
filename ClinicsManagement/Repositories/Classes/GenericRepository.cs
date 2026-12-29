@@ -2,6 +2,7 @@
 using ClinicsManagement.Entities;
 using ClinicsManagement.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace ClinicsManagement.Repositories.Classes;
 
@@ -39,6 +40,16 @@ public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEnt
     public async Task<int> UpdateAsync(TEntity entity, CancellationToken ct = default)
     {
         _set.Update(entity);
+        return await _dbContext.SaveChangesAsync(ct);
+    }
+
+    public async Task<bool> AnyAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken ct = default)
+    {
+        return await _set.AnyAsync(predicate, ct);
+    }
+
+    public async Task<int> SaveChangesAsync(CancellationToken ct = default)
+    {
         return await _dbContext.SaveChangesAsync(ct);
     }
 }

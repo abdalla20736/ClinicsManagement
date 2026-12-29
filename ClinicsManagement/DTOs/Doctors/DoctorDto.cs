@@ -1,6 +1,6 @@
 ﻿using ClinicsManagement.Entities.Enums;
 
-namespace ClinicsManagement.DTOs.Clinics;
+namespace ClinicsManagement.DTOs.Doctors;
 
 public class DoctorDto
 {

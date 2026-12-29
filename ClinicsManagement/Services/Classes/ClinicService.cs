@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using ClinicsManagement.DTOs.Clinics;
 using ClinicsManagement.Entities;
+using ClinicsManagement.Exceptions;
 using ClinicsManagement.Repositories.Interfaces;
 using ClinicsManagement.Services.Interfaces;
 
@@ -63,6 +64,9 @@ public class ClinicService : IClinicService
         var clinic = await _clinicRepository.GetByIdAsync(id, ct);
         if (clinic is null)
             return false;
+
+        if(await _clinicRepository.AnyAsync(c => c.Name == clinicDto.Name, ct))
+            throw new ConflictException($"Clinic with name '{clinicDto.Name}' already exists.");    
 
         _mapper.Map(clinicDto, clinic);
         var result = await _clinicRepository.UpdateAsync(clinic, ct);

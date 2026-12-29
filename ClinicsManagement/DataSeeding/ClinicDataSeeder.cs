@@ -17,7 +17,16 @@ public static class ClinicDataSeeder
             logger.LogInformation($"Seeding {clinics.Count} clinics");
            
         }
-        if(context.ChangeTracker.HasChanges())
+
+        if (!await context.Patients.AnyAsync())
+        {
+            var patients = LoadFromJson<Patient>(filesPath, "patients.json");
+            context.Patients.AddRange(patients);
+            logger.LogInformation($"Seeding {patients.Count} patients");
+
+        }
+
+        if (context.ChangeTracker.HasChanges())
             await context.SaveChangesAsync(cancellationToken);
         
     }

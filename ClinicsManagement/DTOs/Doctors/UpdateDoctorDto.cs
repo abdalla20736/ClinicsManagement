@@ -1,7 +1,7 @@
 ﻿using ClinicsManagement.Entities.Enums;
 using System.ComponentModel.DataAnnotations;
 
-namespace ClinicsManagement.DTOs.Clinics;
+namespace ClinicsManagement.DTOs.Doctors;
 
 public class UpdateDoctorDto
 {

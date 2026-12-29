@@ -1,5 +1,6 @@
 
 using ClinicsManagement.Contexts;
+using ClinicsManagement.Exceptions;
 using ClinicsManagement.Profiles;
 using ClinicsManagement.Repositories.Classes;
 using ClinicsManagement.Repositories.Interfaces;
@@ -31,14 +32,18 @@ namespace ClinicsManagement
 
             builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             builder.Services.AddScoped<IDoctorRepository, DoctorRepository>();
+            builder.Services.AddScoped<IAppointmentRepository, AppointmentRepository>();
             builder.Services.AddScoped<IClinicService, ClinicService>();    
             builder.Services.AddScoped<IDoctorService, DoctorService>();
+            builder.Services.AddScoped<IPatientService, PatientService>();
+            builder.Services.AddScoped<IAppointmentService, AppointmentService>();
             builder.Services.AddAutoMapper(config => config.AddProfile<MappingProfiles>());
 
-
+            builder.Services.AddExceptionHandler<GlobalExceptionHandler>().AddProblemDetails();
             var app = builder.Build();
             await app.MigrateAndSeedAsync();
 
+            app.UseExceptionHandler();
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
